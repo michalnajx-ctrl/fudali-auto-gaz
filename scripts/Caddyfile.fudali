@@ -1,0 +1,38 @@
+# Blok do dopisania w /etc/caddy/Caddyfile na VPS 15.235.100.231 (obok al-ma.pl i automotivpoland.pl).
+# Bez dyrektywy "log": Caddy nie zapisuje dziennika odwiedzin (tak mówi polityka prywatności).
+fudaliautogaz.pl {
+	root * /var/www/fudaliautogaz
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+		-Server
+	}
+	@html path / *.html
+	header @html Cache-Control "public, max-age=300"
+	@static not path / *.html /licznik /licznik/*
+	header @static Cache-Control "public, max-age=604800"
+
+	@licznik path /licznik /licznik/*
+	handle @licznik {
+		request_body {
+			max_size 1KB
+		}
+		reverse_proxy 127.0.0.1:3101
+	}
+	handle {
+		try_files {path} {path}.html
+		file_server
+	}
+	handle_errors {
+		respond "{err.status_code} – nie ma takiej strony" {err.status_code}
+	}
+}
+
+www.fudaliautogaz.pl {
+	redir https://fudaliautogaz.pl{uri} permanent
+}

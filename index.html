@@ -85,7 +85,34 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .par .s2{width:30vmin;height:34vmin;right:22vmin;top:52%;border-color:#1a1a1a}
 .par .s3{width:18vmin;height:18vmin;right:3%;top:5%;border-color:#1c1c1c}
 @media (max-width:900px){.par span:not(.grid){display:none}}
-.par .grid{inset:-10%;border:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:56px 56px;-webkit-mask:radial-gradient(70% 70% at 60% 50%,#000,transparent);mask:radial-gradient(70% 70% at 60% 50%,#000,transparent)}
+.par .grid{display:none!important;inset:-10%;border:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:56px 56px;-webkit-mask:radial-gradient(70% 70% at 60% 50%,#000,transparent);mask:radial-gradient(70% 70% at 60% 50%,#000,transparent)}
+/* podłoga 3D: siatka w perspektywie, linie jadą w głąb (tylko transform, bez przemalowań) */
+.floor{position:absolute;left:30%;right:-25%;bottom:-6%;height:58%;transform-origin:50% 100%;transform:perspective(460px) rotateX(66deg);overflow:hidden;-webkit-mask:linear-gradient(to top,#000 0%,rgba(0,0,0,.6) 45%,transparent 92%);mask:linear-gradient(to top,#000 0%,rgba(0,0,0,.6) 45%,transparent 92%)}
+.floor i{position:absolute;left:0;right:0;top:-64px;bottom:0;background-image:linear-gradient(#ffffff2e 1px,transparent 1px),linear-gradient(90deg,#ffffff2e 1px,transparent 1px);background-size:64px 64px;animation:jazda 2.6s linear infinite;will-change:transform}
+@keyframes jazda{to{transform:translateY(64px)}}
+@media (max-width:900px){.floor{left:-30%;right:-30%;height:42%}}
+/* sześciany 3D (czarny i biały jak dwa kwadraty w logo) */
+.cubes{position:absolute;inset:0;pointer-events:none;perspective:700px;z-index:0}
+.cw{position:absolute;will-change:transform}
+.c1{width:62px;height:62px;left:0;top:2%}
+.c2{width:40px;height:40px;right:2%;bottom:24%}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(35deg);animation:obrot 16s linear infinite;--h:31px}
+.c2 .cube{--h:20px;animation-duration:11s;animation-direction:reverse}
+.cube i{position:absolute;inset:0;border:1px solid #4d4d4d;background:#181818;backface-visibility:hidden}
+.cube i:nth-child(1){transform:translateZ(var(--h))}
+.cube i:nth-child(2){transform:rotateY(180deg) translateZ(var(--h))}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(var(--h));background:#101010}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(var(--h));background:#101010}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(var(--h));background:#2c2c2c}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(var(--h));background:#0a0a0a}
+.c2 .cube i{background:#efefef;border-color:#9a9a9a}
+.c2 .cube i:nth-child(3),.c2 .cube i:nth-child(4){background:#cfcfcf}
+.c2 .cube i:nth-child(5){background:#fff}
+.c2 .cube i:nth-child(6){background:#a8a8a8}
+@keyframes obrot{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
+.copy,.tank{will-change:transform}
+.tank canvas{position:relative;z-index:1;cursor:grab}
+.tank canvas:active{cursor:grabbing}
 .status{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--d-line);background:var(--d-panel);border-radius:999px;padding:7px 16px 7px 12px;font-family:var(--mono);font-size:.8rem;color:var(--d-muted);margin-bottom:26px}
 .status i{width:10px;height:10px;border-radius:50%;border:2px solid var(--d-muted);flex:none}
 .status.open i{background:#fff;border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.14);animation:pulse 2s infinite}
@@ -108,9 +135,9 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 </style>
 <main id="tresc">
 <section class="hero dark" id="start" aria-labelledby="h1">
-  <div class="par" aria-hidden="true"><span class="grid" data-d="6"></span><span class="s1" data-d="18"></span><span class="s2" data-d="30"></span><span class="s3" data-d="12"></span></div>
+  <div class="par" aria-hidden="true"><div class="floor"><i></i></div><span class="grid" data-d="6"></span><span class="s1" data-d="18"></span><span class="s2" data-d="30"></span><span class="s3" data-d="12"></span></div>
   <div class="wrap">
-    <div>
+    <div class="copy">
       <div class="status" id="status"><i></i><span id="statusText">Pon.–pt. 8:15–16:00 · sob. 8:00–14:00</span></div>
       <h1 id="h1">Jeździsz na gazie. <em>My dbamy o instalację.</em></h1>
       <p class="lead">Montaż instalacji LPG, serwis i regulacja instalacji gazowych wszystkich marek, wymiana filtrów i elementów, diagnostyka oraz przeglądy. Szczecinek, ul. Pilska 14, obok stacji benzynowej BP.</p>
@@ -121,8 +148,9 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
       <ul class="chips"><li>Montaż LPG</li><li>Serwis</li><li>Regulacja</li><li>Filtry</li><li>Diagnostyka</li><li>Przeglądy</li></ul>
     </div>
     <figure class="tank">
+      <div class="cubes" aria-hidden="true"><div class="cw c1" data-d="26"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="cw c2" data-d="44"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
       <canvas id="tankCv" width="500" height="400" role="img" aria-label="Trójwymiarowy model toroidalnego zbiornika LPG z wielozaworem"></canvas>
-      <figcaption>Zbiornik toroidalny LPG · 3D</figcaption>
+      <figcaption>Zbiornik toroidalny LPG · 3D · obróć palcem lub myszą</figcaption>
     </figure>
   </div>
 </section>
@@ -189,14 +217,13 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 </section>
 
 <style>
-.steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--d-line);border-radius:14px;overflow:hidden;background:var(--d-panel)}
-.step{padding:30px 28px;border-right:1px solid var(--d-line);position:relative}
-.step:last-child{border-right:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{padding:30px 28px;position:relative;background:var(--d-panel);border:1px solid var(--d-line);border-radius:14px}
 .step .k{font-family:var(--mono);font-size:.78rem;color:var(--d-muted);letter-spacing:.14em;display:flex;align-items:center;gap:10px}
 .step .k b{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#fff;color:#111;font-size:1rem}
 .step h3{font-size:1.45rem;margin:14px 0 8px}
 .step p{color:var(--d-muted);font-size:.97rem}
-@media (max-width:760px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--d-line)}.step:last-child{border-bottom:0}}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="block dark" id="jak" aria-labelledby="jakH">
   <div class="wrap">
@@ -307,6 +334,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 
 footer .fl{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 footer .logo{width:64px}
 footer a{color:var(--d-ink)}
+footer .fmeta{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.licznik{font-family:var(--mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+.licznik b{color:var(--d-ink)}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none}
 .sticky .call{width:100%;justify-content:center;padding:15px;font-size:1.05rem;box-shadow:0 14px 40px -12px rgba(0,0,0,.6)}
 @media (max-width:700px){.sticky{display:block}}
@@ -318,9 +348,26 @@ footer a{color:var(--d-ink)}
       <svg class="logo" viewBox="28 158 834 690" width="64" height="53" role="img" aria-label="Logo Fudali Auto Gaz"><use href="#logo"/></svg>
       <span>© 2026 Fudali Auto Gaz · ul. Pilska 14, 78-400 Szczecinek · <a href="mailto:fudaliautogaz@wp.pl">fudaliautogaz@wp.pl</a></span>
     </div>
-    <a href="#start">Do góry ↑</a>
+    <div class="fmeta">
+      <span class="licznik" id="licznik" hidden>Wyświetleń strony w tym miesiącu: <b>0</b></span>
+      <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+      <span>Twórca strony: <a href="https://alvema.pl" target="_blank" rel="noopener">alvema.pl<span class="sr"> (otwiera się w nowej karcie)</span></a></span>
+      <a href="#start">Do góry ↑</a>
+    </div>
   </div>
 </footer>
+<script>
+// Licznik wyświetleń (usługa licznik/ na serwerze): bez ciasteczek, bez localStorage/sessionStorage,
+// bez danych osobowych; jedno POST na wyświetlenie strony. Gdy serwer nie odpowie (np. plik otwarty z dysku), licznik zostaje ukryty.
+(()=>{
+  const el=document.getElementById('licznik');
+  if(!el||!/^https?:$/.test(location.protocol))return;
+  fetch('/licznik/hit',{method:'POST',credentials:'omit',cache:'no-store',headers:{Accept:'application/json'}})
+    .then(r=>r.ok?r.json():null)
+    .then(d=>{if(d&&Number.isSafeInteger(d.count)&&d.count>=0){el.querySelector('b').textContent=d.count.toLocaleString('pl-PL');el.hidden=false}})
+    .catch(()=>{});
+})();
+</script>
 <div class="sticky"><a class="call" href="tel:+48696220486"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg>Zadzwoń: 696 220 486</a></div>
 
 <script>
@@ -377,17 +424,29 @@ footer a{color:var(--d-ink)}
 .glow::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(0,0,0,.06),transparent 50%)}
 .dark .glow::before,.glow.step::before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.08),transparent 50%)}
 .glow:hover::before{opacity:1}
-.tilt{transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .3s}
-.tilt.on{transition:transform .08s linear,border-color .2s,box-shadow .3s;box-shadow:0 30px 60px -32px rgba(0,0,0,.45)}
+/* przestrzenne płyty: grubość krawędzi (warstwowy cień) + perspektywa kontenera; przy przewijaniu karty
+   przechylają się i oddalają (--sr, --sz z JS), więc 3D widać też na ekranie dotykowym */
+.board,.split,.steps{perspective:1100px}
+.svc,.panel,.step{transform-style:preserve-3d;transform:translateZ(calc(var(--sz,0)*1px)) rotateX(calc(var(--sr,0)*1deg))}
+.svc,.panel{box-shadow:0 2px 0 #e3e3e0,0 4px 0 #d8d8d4,0 6px 0 #cdcdc9,0 7px 0 #bdbdb9,0 26px 40px -22px rgba(0,0,0,.4)}
+.step{box-shadow:0 2px 0 #222,0 4px 0 #1c1c1c,0 6px 0 #161616,0 7px 0 #2b2b2b,0 28px 44px -22px #000}
+.step .k b{box-shadow:0 2px 0 #bdbdbd,0 4px 0 #8c8c8c;transform:translateZ(30px)}
+.step h3{transform:translateZ(20px)}
+.svc:active,.panel:active{box-shadow:0 1px 0 #d8d8d4,0 2px 0 #bdbdb9,0 12px 24px -16px rgba(0,0,0,.4)}
+.head h2{text-shadow:0 1px 0 #d2d2ce,0 2px 0 #c8c8c4,0 3px 0 #bebeba,0 4px 0 #b4b4b0,0 14px 22px rgba(0,0,0,.18)}
+.dark .head h2{text-shadow:0 1px 0 #2a2a2a,0 2px 0 #242424,0 3px 0 #1e1e1e,0 4px 0 #181818,0 16px 26px rgba(0,0,0,.8)}
+.tilt{transform-style:preserve-3d}
+@media (hover:hover) and (pointer:fine){.tilt{transition:transform .55s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .3s}}
+.tilt.on{transition:transform .08s linear,border-color .2s,box-shadow .3s;box-shadow:0 2px 0 #e3e3e0,0 4px 0 #d8d8d4,0 6px 0 #cdcdc9,0 8px 0 #bdbdb9,0 40px 60px -30px rgba(0,0,0,.5)}
 .svc .ic{transform:translateZ(34px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .svc h3{transform:translateZ(22px)}
 .svc:hover .ic{transform:translateZ(56px) rotateY(-14deg) rotateX(8deg)}
-.panel .big{transform:translateZ(26px)}
+
 .hours th,.hours td{transition:background .2s}
 .hours tr:hover th,.hours tr:hover td{background:var(--soft)}
-.rv{opacity:0;transform:perspective(1200px) translateY(36px) rotateX(9deg);transform-origin:50% 0}
-.rv.in{opacity:1;transform:none;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.tilt,.par span{transform:none!important}}
+.rv{opacity:0;translate:0 40px;rotate:x 16deg;transform-origin:50% 0}
+.rv.in{opacity:1;translate:none;rotate:none;transition:opacity .8s ease,translate .9s cubic-bezier(.2,.8,.2,1),rotate .9s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;rotate:none}.tilt,.par span,.cw,.copy,.tank{transform:none!important}.svc,.panel,.step{transform:none}}
 </style>
 <script>
 {
@@ -411,10 +470,28 @@ footer a{color:var(--d-ink)}
     });
   }
   if(!calm&&'IntersectionObserver' in window){
-    const els=document.querySelectorAll('.block .head,.svc,.steps,.panel');
+    const els=document.querySelectorAll('.block .head,.svc,.step,.panel');
     els.forEach(el=>el.classList.add('rv'));
     const revealIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revealIO.unobserve(en.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
     els.forEach(el=>revealIO.observe(el));
+  }
+  if(!calm&&'IntersectionObserver' in window){
+    const items=document.querySelectorAll('.svc,.panel,.step'),boxes=document.querySelectorAll('.board,.split,.steps');
+    const vis=new Set();let req=0;
+    const upd=()=>{
+      req=0;const m=innerHeight/2;
+      const rs=[...vis].map(el=>[el,el.getBoundingClientRect()]);// najpierw odczyty, potem zapisy
+      for(const [el,r] of rs){
+        if(el.matches('.board,.split,.steps')){el.style.perspectiveOrigin=`50% ${Math.round(m-r.top)}px`;continue}
+        const p=Math.max(-1,Math.min(1,(r.top+r.height/2-m)/(m+r.height/2)));
+        const wys=el.classList.contains('panel');// wysokie panele: łagodniej, żeby nie nachodziły na sąsiednie teksty
+        el.style.setProperty('--sr',(p*(wys?4:10)).toFixed(2));el.style.setProperty('--sz',(wys?0:-Math.abs(p)*45).toFixed(1));
+      }
+    };
+    const ask=()=>{if(!req)req=requestAnimationFrame(upd)};
+    const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));ask()},{rootMargin:'120px 0px'});
+    [...items,...boxes].forEach(el=>io.observe(el));
+    addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
   }
 }
 </script>
@@ -427,7 +504,7 @@ footer a{color:var(--d-ink)}
   const cv=document.getElementById('tankCv');if(!cv||!cv.getContext)return;
   const ctx=cv.getContext('2d');
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hero=document.querySelector('.hero'),layers=[...document.querySelectorAll('.par span')];
+  const hero=document.querySelector('.hero'),layers=[...document.querySelectorAll('.par span,.cw')],copy=document.querySelector('.hero .copy'),tank=document.querySelector('.hero .tank');
   // --- geometria ---
   const V=[],F=[];// V: [x,y,z], F: {i:[...], n:[x,y,z], c:[x,y,z], b:jasność bazowa, s:połysk}
   const lite=matchMedia('(pointer:coarse)').matches||innerWidth<700;
@@ -455,7 +532,7 @@ footer a{color:var(--d-ink)}
    for(let k=0;k<N;k++){const a=k/N*TAU;V.push([cx+rr*Math.cos(a)*.95,cy+.02,rr*Math.sin(a)*1.4])}
    F.push({i:[...Array(N).keys()].map(k=>o+k),n:[0,1,0],c:[cx,cy+.03,0],b:.97,s:.3,box:1});}
   // --- stan ---
-  let W=0,Hh=0,dpr=1,spin=.6,tx=0,ty=0,cx=0,cy=0,scrollY=0,run=false,visible=true,last=0;
+  let W=0,Hh=0,dpr=1,spin=.6,tx=0,ty=0,cx=0,cy=0,scrollY=0,run=false,visible=true,last=0,vspin=.38,drag=null,scr=0;
   const L=(()=>{const l=[-.45,.75,.55],m=Math.hypot(...l);return l.map(a=>a/m)})();
   const HV=(()=>{const h=[L[0],L[1],L[2]+1],m=Math.hypot(...h);return h.map(a=>a/m)})();
   function size(){
@@ -471,7 +548,7 @@ footer a{color:var(--d-ink)}
     g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(1,'rgba(0,0,0,0)');
     ctx.save();ctx.translate(0,Hh*.84);ctx.scale(1,.2);ctx.translate(0,-Hh*.84);ctx.fillStyle=g;ctx.fillRect(0,0,W,Hh*2);ctx.restore();
     // macierz: spin wokół osi Y, pochylenie X, przechył Z
-    const ax=.62+cy*.35,az=-.18+cx*.3,ay=spin;
+    const ax=.62+cy*.35+scr*.55,az=-.18+cx*.3,ay=spin;
     const ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(ax),sb=Math.sin(ax),cc=Math.cos(az),sc=Math.sin(az);
     const rot=(x,y,z)=>{let x1=x*ca+z*sa,z1=-x*sa+z*ca;let y2=y*cb-z1*sb,z2=y*sb+z1*cb;return[x1*cc-y2*sc,x1*sc+y2*cc,z2]};
     const D=4.2,f=W*1.02,ox=W/2,oy=Hh*.46;
@@ -496,13 +573,17 @@ footer a{color:var(--d-ink)}
     }
   }
   function parallax(){
-    const k=Math.min(scrollY,800);
-    for(const el of layers){const d=+el.dataset.d||0;el.style.transform=`translate3d(${(-cx*d).toFixed(1)}px,${(-cy*d+k*d/60).toFixed(1)}px,0)`}
+    const k=Math.min(scrollY,900);
+    for(const el of layers){const d=+el.dataset.d||0;el.style.transform=`translate3d(${(-cx*d).toFixed(1)}px,${(-cy*d+k*d/50).toFixed(1)}px,0)`}
+    // warstwy hero przesuwają się w różnym tempie: tekst wolniej, bryła jeszcze wolniej i lekko się oddala
+    copy.style.transform=`translate3d(0,${(k*.22).toFixed(1)}px,0)`;
+    tank.style.transform=`translate3d(0,${(k*.1).toFixed(1)}px,0) scale(${(1-scr*.12).toFixed(3)})`;
   }
   function frame(t){
     if(!run)return;
     const dt=Math.min(.05,(t-(last||t))/1000);last=t;
-    spin+=dt*.38;cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+    if(!drag){spin+=dt*vspin;vspin+=(.38-vspin)*Math.min(1,dt*1.5)}
+    cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;scr+=(Math.min(1,scrollY/Math.max(1,hero.offsetHeight))-scr)*.15;
     draw();parallax();
     requestAnimationFrame(frame);
   }
@@ -515,6 +596,10 @@ footer a{color:var(--d-ink)}
     new IntersectionObserver(es=>{visible=es[0].isIntersecting;visible?start():stop()}).observe(hero);
     document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
     addEventListener('scroll',()=>{scrollY=window.scrollY},{passive:true});
+    // obrót bryły palcem lub myszą (poziomy ruch; pionowy przewija stronę, touch-action: pan-y)
+    cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,t:performance.now()};cv.setPointerCapture(e.pointerId)});
+    cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,now=performance.now();spin+=dx*.012;vspin=Math.max(-6,Math.min(6,dx*.012/Math.max(.008,(now-drag.t)/1000)));drag={x:e.clientX,t:now}});
+    const koniec=()=>{drag=null};cv.addEventListener('pointerup',koniec);cv.addEventListener('pointercancel',koniec);
     if(matchMedia('(hover:hover) and (pointer:fine)').matches){
       hero.addEventListener('pointermove',e=>{const rc=hero.getBoundingClientRect();tx=((e.clientX-rc.left)/rc.width-.5)*2;ty=((e.clientY-rc.top)/rc.height-.5)*2});
       hero.addEventListener('pointerleave',()=>{tx=0;ty=0});
