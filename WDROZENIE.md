@@ -1,6 +1,8 @@
 # Wdrożenie fudaliautogaz.pl
 
-Stan: wszystko przygotowane, **nic nie jest wdrożone**. Domena `fudaliautogaz.pl` jeszcze nie istnieje.
+Stan (13.12.2026): **wdrożone** na VPS 15.235.100.231 z gałęzi PR #2 (commit 5152a28). DNS: A dla `fudaliautogaz.pl` i `www` → 15.235.100.231, bez AAAA. Certyfikaty Let's Encrypt dla obu nazw wydał Caddy. Usługa `fudali-licznik` działa na 127.0.0.1:3101. Kopia Caddyfile sprzed zmiany: `/etc/caddy/Caddyfile.kopia-przed-fudali-20261213-160833`.
+
+Kolejne wersje strony: `powershell -ExecutionPolicy Bypass -File scripts\wdroz.ps1` (wgrywa ostatni commit bieżącej gałęzi).
 
 ## Rekomendacja: ten sam VPS co Automotiv Poland i AL-MA
 

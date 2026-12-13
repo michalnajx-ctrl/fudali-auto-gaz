@@ -1,4 +1,4 @@
-# Wgrywa stronę Fudali Auto Gaz na serwer VPS (https://fudaliautogaz.pl).
+﻿# Wgrywa stronę Fudali Auto Gaz na serwer VPS (https://fudaliautogaz.pl).
 # Wysyła OSTATNI COMMIT bieżącej gałęzi, nie niezapisane zmiany.
 # Wcześniej jednorazowo: domena, DNS, blok w Caddyfile i usługa licznika (WDROZENIE.md).
 # Użycie (w folderze repozytorium):
