@@ -68,6 +68,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
     <nav aria-label="Menu">
       <a href="#uslugi">Usługi</a>
       <a href="#jak">Jak to wygląda</a>
+      <a href="#opinie">Opinie</a>
       <a href="#godziny">Godziny</a>
       <a href="#dojazd">Dojazd</a>
       <a class="call" href="tel:+48696220486" aria-label="Zadzwoń: 696 220 486"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg><span class="n">696 220 486</span></a>
@@ -275,6 +276,48 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
       <div class="step"><div class="k"><b>1</b>KROK 1</div><h3>Dzwonisz</h3><p>Opisujesz, co się dzieje z instalacją albo jaki montaż Cię interesuje, i ustalamy termin.</p></div>
       <div class="step"><div class="k"><b>2</b>KROK 2</div><h3>Sprawdzenie i wycena</h3><p>W umówionym terminie sprawdzamy auto i mówimy, ile będzie kosztować usługa, zanim ją zaczniemy. Określamy też przybliżony czas realizacji.</p></div>
       <div class="step"><div class="k"><b>3</b>KROK 3</div><h3>Odbiór</h3><p>Dzwonimy, gdy auto jest gotowe, i pokazujemy, co zostało zrobione.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Opinie: wybrane, dosłowne opinie z wizytówki Google „Autogaz Fudali” (odczyt 13.12.2026), szklane karty */
+.opinie-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.opinie-grid .svc{grid-column:auto!important}
+.op .gw{font-size:1.5rem;letter-spacing:.12em;line-height:1;color:var(--ink);text-shadow:0 2px 0 #bdbdb9,0 6px 12px rgba(0,0,0,.25);transform:translateZ(30px)}
+.op blockquote{font-size:1.05rem;line-height:1.6;transform:translateZ(18px)}
+.op figcaption{margin-top:auto;padding-top:14px;border-top:1px dashed rgba(0,0,0,.25);font-size:.92rem;color:var(--muted)}
+.op figcaption b{color:var(--ink)}
+.op-meta{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:-24px 0 32px;font-size:.98rem}
+.op-meta strong{font-family:var(--display);font-size:1.4rem}
+@media (max-width:760px){.opinie-grid{grid-template-columns:1fr}}
+</style>
+<section class="block alt" id="opinie" aria-labelledby="opinieH">
+  <div class="scene" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="wrap">
+    <div class="head"><div><div class="eyebrow">Opinie</div><h2 id="opinieH">Co piszą klienci</h2></div><p>Wybrane opinie z Google, nie weryfikujemy ich samodzielnie.</p></div>
+    <p class="op-meta"><span>Średnia ocena w Google: <strong>4,4</strong> / 5 · 70 opinii (stan na 13.12.2026)</span><a class="ghost" href="https://maps.google.com/?cid=14969753963325539446" target="_blank" rel="noopener">Wszystkie opinie w Google ↗<span class="sr"> (otwiera się w nowej karcie)</span></a></p>
+    <div class="opinie-grid board">
+      <figure class="svc op">
+        <div class="gw" role="img" aria-label="Ocena: 5 na 5 gwiazdek">★★★★★</div>
+        <blockquote><p>„Jedyny mechanik w promieniu 60km. co potrafił naprawić instalację gazową w moim Volvie V70. Jeszcze się nie spotkałem z taką fachowością i błyskawiczną naprawą. (…) Dziękuję !”</p></blockquote>
+        <figcaption><b>Krzysztof P.</b> · opinia z Google</figcaption>
+      </figure>
+      <figure class="svc op">
+        <div class="gw" role="img" aria-label="Ocena: 5 na 5 gwiazdek">★★★★★</div>
+        <blockquote><p>„Bardzo miły i merytoryczny Pan mechanik-właściciel. Usługa wymiany gniazda tankowania i przewodu do zbiornika lpg wykonana błyskawicznie i profesjonalnie. (…) Prawdopodobnie zakładając instalację lpg w następnym samochodzie wybrałbym ten zakład.”</p></blockquote>
+        <figcaption><b>Artur M.</b> · opinia z Google</figcaption>
+      </figure>
+      <figure class="svc op">
+        <div class="gw" role="img" aria-label="Ocena: 5 na 5 gwiazdek">★★★★★</div>
+        <blockquote><p>„Polecam. Trzeci raz oddawałem auto do Pana i zawsze zadowolony jestem. Ostatnio była wymieniania butla LPG z powodu kończącej się homologacji a przy okazji filtry i była ustawiana mieszkanka. Wszystko w porządku.”</p></blockquote>
+        <figcaption><b>Re G.</b> · opinia z Google</figcaption>
+      </figure>
+      <figure class="svc op">
+        <div class="gw" role="img" aria-label="Ocena: 5 na 5 gwiazdek">★★★★★</div>
+        <blockquote><p>„Mega polecam wszystko na miejscu diagnoza 100% i to z partyzanta uratowany wyjazd Nad Morze...wielkie dzięki”</p></blockquote>
+        <figcaption><b>Daria D.</b> · opinia z Google</figcaption>
+      </figure>
     </div>
   </div>
 </section>
