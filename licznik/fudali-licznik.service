@@ -1,0 +1,49 @@
+# Licznik wyświetleń strony fudaliautogaz.pl (licznik/licznik.js z repozytorium fudali-auto-gaz).
+# Instalacja: zobacz licznik/README.md.
+[Unit]
+Description=Fudali Auto Gaz: licznik wyswietlen strony (127.0.0.1:3101)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/node /opt/fudali-licznik/licznik.js
+Environment=LICZNIK_HOST=127.0.0.1
+Environment=LICZNIK_PORT=3101
+Environment=LICZNIK_PLIK=/var/lib/fudali-licznik/licznik.json
+Environment=NODE_ENV=production
+Restart=on-failure
+RestartSec=2
+
+# Nieuprzywilejowany, tymczasowy użytkownik; jedyny zapisywalny katalog to StateDirectory.
+DynamicUser=yes
+StateDirectory=fudali-licznik
+StateDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=96M
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target
