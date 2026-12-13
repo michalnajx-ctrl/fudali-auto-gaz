@@ -17,14 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo Fudali Auto Gaz i dane kontaktowe warsztatu">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e0e0e">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRepair","name":"Fudali Auto Gaz","description":"Montaż, serwis i regulacja instalacji gazowych LPG, wymiana filtrów i elementów, wymiana zbiorników LPG po 10 latach, diagnostyka, przeglądy.","url":"https://fudaliautogaz.pl/","image":"https://fudaliautogaz.pl/og.png","telephone":"+48 696 220 486","email":"fudaliautogaz@wp.pl","address":{"@type":"PostalAddress","streetAddress":"ul. Pilska 14","postalCode":"78-400","addressLocality":"Szczecinek","addressCountry":"PL"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:15","closes":"16:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"14:00"}]}
 </script>
 <style>
 /* Plan: czerń i biel jak w logo Fudali. Ciemny hero z bryłą 3D (toroidalny zbiornik LPG), jasne sekcje, ciemne kroki i stopka. Bez zewnętrznych czcionek i bibliotek: strona działa offline. */
-:root{--black:#0e0e0e;--ink:#111;--paper:#fff;--soft:#f3f3f1;--line:#d9d9d6;--muted:#555;--d-panel:#171717;--d-line:#2e2e2e;--d-ink:#f4f4f2;--d-muted:#a6a6a6;--sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--display:"Arial Black","Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",monospace;--lq:#141414;--lt:#fff;color-scheme:light}
+:root{--black:#000;--ink:#000;--paper:#fff;--soft:#fff;--line:#000;--muted:#000;--d-panel:#000;--d-line:#fff;--d-ink:#fff;--d-muted:#fff;--sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--display:"Arial Black","Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",monospace;--lq:#141414;--lt:#fff;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.05rem;line-height:1.6}
@@ -364,11 +364,11 @@ table.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-num
           <figure class="dial">
             <svg viewBox="0 0 400 400" role="img" aria-labelledby="dialT">
               <title id="dialT">Zegar godzin otwarcia warsztatu na dziś</title>
-              <circle cx="200" cy="200" r="186" fill="#fff" stroke="#d9d9d6" stroke-width="2"/>
-              <circle cx="200" cy="200" r="168" fill="none" stroke="#ececea" stroke-width="16"/>
+              <circle cx="200" cy="200" r="186" fill="#fff" stroke="#000" stroke-width="3"/>
+              <circle cx="200" cy="200" r="168" fill="none" stroke="#000" stroke-width="16" stroke-dasharray="1.5 7"/>
               <path id="openArc" fill="none" stroke="#111" stroke-width="16"/>
               <g id="ticks"></g>
-              <text x="200" y="266" text-anchor="middle" fill="#555" font-family="Consolas, monospace" font-size="13" letter-spacing="3">GODZ.</text>
+              <text x="200" y="266" text-anchor="middle" fill="#000" font-family="Consolas, monospace" font-size="13" letter-spacing="3">GODZ.</text>
               <text id="dayLbl" x="200" y="144" text-anchor="middle" fill="#111" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="24">DZIŚ</text>
               <text id="hrsLbl" x="200" y="168" text-anchor="middle" fill="#111" font-family="Consolas, monospace" font-size="15">8:15–16:00</text>
               <g id="needle"><path d="M200 58 205 200h-10Z" fill="#111"/></g>
@@ -473,7 +473,7 @@ footer .fmeta{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
   const ticks=document.getElementById('ticks');let s='';
   for(let h=0;h<=24;h++){
     const major=h%3===0,[x1,y1]=pt(A(h),major?150:155),[x2,y2]=pt(A(h),176);
-    s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${major?'#111':'#8a8a8a'}" stroke-width="${major?3:1.6}"/>`;
+    s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="${major?3:1.6}"/>`;
     if(major){const[tx,ty]=pt(A(h),128);s+=`<text x="${tx}" y="${ty+7}" text-anchor="middle" fill="#111" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="20">${h}</text>`}
   }
   ticks.innerHTML=s;
@@ -596,6 +596,65 @@ header.top{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,2
   header.top{background:rgba(255,255,255,.95)}
 }
 @media (prefers-reduced-motion:reduce){.scene i{translate:none}.svc,.panel,.step{isolation:isolate}}
+/* CZERŃ I BIEL (prośba właściciela: mniej szarości, większy kontrast). Nadpisuje wcześniejsze szarości;
+   szkło i 3D zostają, ale tła są białe lub czarne, teksty czarne lub białe, kształty pod szkłem czysto czarne lub białe. */
+.hero{background:#000}
+.block.alt,#godziny,.block.pilne-sec,body{background:#fff}
+.block{border-bottom:2px solid #000}
+.dark{background:#000}
+.eyebrow{color:currentColor;font-weight:700}
+.head p,.hero .lead,.step p,.step .k,.chips li,.status,.op figcaption,.dial figcaption,.tank figcaption,.contact dt,.map p,.hours .closed,footer{color:inherit}
+.hero .lead,.step p,.step .k,.chips li,.status,.tank figcaption,footer{color:#fff}
+.svc,.panel{--muted:#000}
+.hero h1{text-shadow:0 18px 30px #000}
+.hero h1 em{color:#fff;text-shadow:0 18px 30px #000}
+.head h2,.pilne h2,.pilne p.haslo{text-shadow:none}
+.dark .head h2{text-shadow:none}
+.op .gw{color:#000;text-shadow:none}
+.op figcaption{border-top-color:#000}
+.svc ul,.hours th,.hours td{border-color:#000}
+.pilne p.haslo{border-top-color:#000}
+/* kształty pod szkłem: czysta czerń na bieli, czysta biel na czerni */
+.scene .a{background:#000}
+.scene .b{border-color:#000}
+.scene .c{background:repeating-linear-gradient(90deg,#000 0 24px,transparent 24px 52px)}
+.scene .d{display:none}
+.dark .scene .a{background:radial-gradient(circle,#fff 0 28%,rgba(255,255,255,0) 29%)}
+.dark .scene .b{border-color:#fff}
+.dark .scene .c{background:repeating-linear-gradient(90deg,#fff 0 24px,transparent 24px 52px)}
+.hero .scene .a{background:radial-gradient(circle,rgba(255,255,255,.55) 0 18%,rgba(255,255,255,0) 19%)}
+.hero .scene .b{border-color:#fff}
+.hero .scene .a,.hero .scene .c{display:none}
+.hero .scene .b{bottom:-16%;opacity:.8}
+/* szkło: bielsze jasne, czarniejsze ciemne; krawędzie czarno-białe */
+:is(.svc,.panel,.step,.map,.status,.chips li,.ghost,.call){--tint:rgba(255,255,255,.8);--tint2:rgba(255,255,255,.62);border-color:#000}
+.dark :is(.status,.chips li,.ghost,.step){--tint:rgba(0,0,0,.66);--tint2:rgba(0,0,0,.5);--edge:#fff;--shine:rgba(255,255,255,.4);--gloss:rgba(255,255,255,.12);border-color:#fff}
+a.call{--tint:rgba(0,0,0,.94);--tint2:rgba(0,0,0,.86);--edge:rgba(255,255,255,.7);border-color:#000}
+.dark a.call{--tint:#fff;--tint2:rgba(255,255,255,.94);border-color:#fff}
+.map{--tint:rgba(255,255,255,.85);--tint2:rgba(255,255,255,.7)}
+.svc,.panel{box-shadow:0 2px 0 #fff,0 8px 0 #000,0 34px 50px -22px rgba(0,0,0,.7)}
+.tilt.on{box-shadow:0 2px 0 #fff,0 10px 0 #000,0 46px 70px -30px rgba(0,0,0,.75)}
+.svc:active,.panel:active{box-shadow:0 2px 0 #fff,0 3px 0 #000}
+.step{box-shadow:0 2px 0 #000,0 8px 0 #fff,0 34px 54px -22px #000}
+.call{box-shadow:0 5px 0 #000,0 12px 22px -12px rgba(0,0,0,.7)}
+.dark .call{box-shadow:0 5px 0 #fff,0 12px 22px -12px #000}
+.call:hover{box-shadow:0 8px 0 #000,0 18px 30px -14px rgba(0,0,0,.7)}
+.dark .call:hover{box-shadow:0 8px 0 #fff,0 18px 30px -14px #000}
+.call:active{box-shadow:0 1px 0 #000}
+.svc .ic{background:linear-gradient(155deg,#3a3a3a,#000 40%);box-shadow:inset 0 1px 0 #fff,0 6px 0 #000,0 12px 22px -8px #000}
+.step .k b{background:#fff;color:#000;box-shadow:inset 0 -3px 0 #000,0 4px 0 #fff,0 10px 18px -6px #000}
+.hours tr.today th,.hours tr.today td{background:#000;color:#fff}
+.hours tr:hover th,.hours tr:hover td{background:#fff}
+.hours tr.today:hover th,.hours tr.today:hover td{background:#000}
+header.top{background:rgba(255,255,255,.97);border-bottom:2px solid #000;box-shadow:inset 0 1px 0 #fff,0 14px 34px -20px #000}
+.top nav a{color:#000}
+.status.open i{box-shadow:0 0 0 4px rgba(255,255,255,.4)}
+/* hero: podłoga, ramki i sześciany wyraźnie czarno-białe */
+.floor i{background-image:linear-gradient(#ffffff70 1px,transparent 1px),linear-gradient(90deg,#ffffff70 1px,transparent 1px)}
+.par span{border-color:rgba(255,255,255,.35)!important;background:none!important}
+.cube i{background:#000!important;border-color:#fff}
+.c2 .cube i{background:#fff!important;border-color:#000}
+footer a,.licznik b{color:#fff}
 </style>
 <script>
 {
@@ -712,7 +771,7 @@ header.top{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,2
       const sp=Math.pow(Math.max(0,n[0]*HV[0]+n[1]*HV[1]+n[2]*HV[2]),14)*.42*fc.s;
       const rim=Math.pow(1-Math.max(0,n[2]),3)*.12;
       const v=Math.min(1,fc.b*(.16+.78*dif)+sp+rim);
-      vis.push([z,fc,Math.round(18+v*222)]);
+      const k=Math.min(1,Math.max(0,(v-.5)*1.75+.5));vis.push([z,fc,Math.round(k*255)]);// krzywa kontrastu: mocniejsza czerń i biel
     }
     vis.sort((a,b)=>a[0]-b[0]);
     ctx.lineJoin='round';ctx.lineWidth=.7;
