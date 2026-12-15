@@ -106,9 +106,11 @@ html.fx .tl .step.on .k b{background:#fff;color:#000;box-shadow:0 0 0 6px rgba(2
 .car-ctrl button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 0 #000}
 .car-ctrl button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #000}
 .car-ctrl button:disabled{opacity:.3;cursor:default}
-html.fx [data-car].car{display:flex;gap:16px;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -24px;padding:14px 24px 44px;scroll-padding-inline:24px}
+/* w spoczynku zawsze całe kafelki: --k kafelków wypełnia dokładnie szerokość kolumny, przewijanie zatrzymuje się co kafelek */
+html.fx [data-car].car{--k:1;--cg:16px;display:flex;gap:var(--cg);overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:14px 0 44px}
 html.fx [data-car].car::-webkit-scrollbar{display:none}
-html.fx [data-car].car>*{flex:0 0 min(460px,84%);scroll-snap-align:start;transform:none}
+html.fx [data-car].car>*{flex:0 0 calc((100% - (var(--k) - 1)*var(--cg))/var(--k));min-width:0;scroll-snap-align:start;scroll-snap-stop:always;transform:none}
+@media (min-width:761px){html.fx #opinie [data-car].car{--k:2}}
 /* w przewijanym kontenerze rozmyty cień kart rysuje się jako jasna plama: zostaje twarda czarna krawędź 3D */
 html.fx [data-car].car>*,html.fx [data-car].car>.tilt.on{box-shadow:0 2px 0 #fff,0 8px 0 #000}
 .car-dots{display:flex;justify-content:center;gap:2px;margin-top:-26px}
@@ -963,7 +965,19 @@ stack.forEach((c,i)=>c.style.setProperty('--i',i));
 // 4. oś czasu kroków
 const tl=$('#tl'),tlLine=tl&&tl.querySelector('.tl-line'),steps=tl?[...tl.querySelectorAll('.step')]:[];
 
-// 5. karuzela opinii: licznik, strzałki, kropki, przesuwanie palcem; gdy wszystko się mieści, kontrolki znikają
+// 4b. kółko myszy nad karuzelą przesuwa ją w bok o jeden krok; na początku/końcu kółko przewija stronę dalej.
+// Poziomy gest touchpada, shift+kółko i dotyk zostają natywne.
+const wheelNav=(el,getCur,getLast,go)=>{let t=null,acc=0,lock=0,tm=0;const settle=()=>{t=null};
+  el.addEventListener('scrollend',settle);
+  el.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+    const last=getLast();if(last<1)return;const dir=Math.sign(e.deltaY),base=t??getCur();
+    if(!dir||(dir>0?base>=last:base<=0))return;
+    e.preventDefault();if(Math.sign(acc)!==dir)acc=0;acc+=e.deltaY*(e.deltaMode?40:1);
+    const now=performance.now();if(now<lock||Math.abs(acc)<40)return;
+    acc=0;lock=now+(still?120:380);t=base+dir;go(t);clearTimeout(tm);tm=setTimeout(settle,900)},{passive:false})};
+
+// 5. karuzela opinii: licznik, strzałki, kropki, palec i kółko myszy; w spoczynku zawsze całe kafelki
+// (CSS dopasowuje --k kafelków do szerokości), gdy wszystko się mieści, kontrolki znikają
 const cars=[];
 if(fx)document.querySelectorAll('[data-car]').forEach(g=>{
   const items=[...g.children],n=items.length,pad=x=>String(x).padStart(2,'0');if(n<2)return;
@@ -971,19 +985,35 @@ if(fx)document.querySelectorAll('[data-car]').forEach(g=>{
   const ctrl=document.createElement('div');ctrl.className='car-ctrl';
   ctrl.innerHTML='<span class="car-count" aria-live="polite"></span><button type="button" aria-label="Poprzednia opinia">‹</button><button type="button" aria-label="Następna opinia">›</button>';
   const [cnt,pv,nx]=ctrl.children,dots=document.createElement('div');dots.className='car-dots';
-  items.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Pokaż opinię '+(i+1)+' z '+n);b.onclick=()=>go(i);dots.append(b)});
   g.before(ctrl);g.after(dots);
-  let cur=-1;
-  const left=i=>items[i].offsetLeft-items[0].offsetLeft;
-  const go=i=>{i=clamp(i,0,n-1);g.scrollTo({left:left(i),behavior:still?'auto':'smooth'})};
-  const upd=()=>{const max=g.scrollWidth-g.clientWidth,fit=max<4;g.classList.toggle('fit',fit);ctrl.classList.toggle('fit',fit);
-    let i=0,bd=1e9;items.forEach((c,k)=>{const d=Math.abs(left(k)-g.scrollLeft);if(d<bd){bd=d;i=k}});if(g.scrollLeft>=max-4&&!fit)i=n-1;
-    if(i!==cur){cur=i;cnt.textContent=pad(i+1)+' / '+pad(n);[...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===i))}
+  let cur=-1,k=1,last=0,shown='';
+  const step=()=>items[1].offsetLeft-items[0].offsetLeft||1;
+  const go=i=>{i=clamp(i,0,last);g.scrollTo({left:i*step(),behavior:still?'auto':'smooth'})};
+  const upd=()=>{const max=g.scrollWidth-g.clientWidth,fit=max<4,s=step();g.classList.toggle('fit',fit);ctrl.classList.toggle('fit',fit);
+    const nk=fit?n:clamp(Math.round((g.clientWidth+s-items[0].offsetWidth)/s),1,n),nl=fit?0:Math.max(0,Math.round(max/s));
+    if(nk!==k||nl!==last||!dots.children.length){k=nk;last=nl;cur=-1;dots.textContent='';
+      for(let i=0;i<=last;i++){const b=document.createElement('button');b.type='button';
+        b.setAttribute('aria-label',k>1?'Pokaż opinie '+(i+1)+'–'+(i+k)+' z '+n:'Pokaż opinię '+(i+1)+' z '+n);b.onclick=()=>go(i);dots.append(b)}}
+    const i=clamp(Math.round(g.scrollLeft/s),0,last);
+    if(i!==cur){cur=i;const t=(k>1?pad(i+1)+'–'+pad(i+k):pad(i+1))+' / '+pad(n);if(t!==shown){shown=t;cnt.textContent=t}
+      [...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===i))}
     pv.disabled=g.scrollLeft<4;nx.disabled=g.scrollLeft>=max-4};
-  pv.onclick=()=>{let k=0;items.forEach((c,i)=>{if(left(i)<g.scrollLeft-4)k=i});go(k)};
-  nx.onclick=()=>{const k=items.findIndex((c,i)=>left(i)>g.scrollLeft+4);go(k<0?n-1:k)};
+  pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
+  wheelNav(g,()=>cur,()=>last,go);
   let st=false;g.addEventListener('scroll',()=>{if(!st){st=true;requestAnimationFrame(()=>{st=false;upd()})}},{passive:true});
-  cars.push(upd);upd()});
+  // po zmianie szerokości (obrót telefonu, okno) wyrównaj do pełnego kafelka, na którym karuzela stała
+  cars.push(()=>{const i=Math.max(cur,0);upd();const x=clamp(i,0,last)*step();if(Math.abs(g.scrollLeft-x)>1)g.scrollTo({left:x,behavior:'auto'})});upd()});
+
+// 5b. pigułki w hero (paski przesuwające się same): kółko nad paskiem przyspiesza je w bok lub cofa, strona przewija się normalnie.
+// passive:false bez preventDefault: Chrome wysyła zdarzenie przed przewinięciem strony, więc trafia w pasek pod kursorem.
+if(fx)document.querySelectorAll('.pill-row').forEach(row=>{
+  const tracks=[...row.querySelectorAll('.pill-track')];let pend=0,raf=0;
+  const tick=()=>{raf=0;const d=pend*.16;pend-=d;
+    tracks.forEach(t=>{const a=t.getAnimations()[0],w=t.offsetWidth;if(!a||!w)return;const dur=a.effect.getTiming().duration;
+      a.currentTime=((a.currentTime+d*dur/w)%dur+dur)%dur+dur});
+    if(Math.abs(pend)>.5)raf=requestAnimationFrame(tick);else pend=0};
+  row.addEventListener('wheel',e=>{if(e.ctrlKey)return;pend+=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?40:1)*.9;
+    if(!raf)raf=requestAnimationFrame(tick)},{passive:false})});
 
 // 6. dolny pasek na telefonie: do góry + zadzwoń; schowany na pierwszym ekranie i przy stopce
 const mbar=$('#mbar'),up=$('#mbar-up');let footVis=false;
