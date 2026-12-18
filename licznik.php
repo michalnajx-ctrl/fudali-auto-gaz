@@ -49,10 +49,16 @@ function licznik_katalog()
         if (!is_writable($dir)) {
             continue;
         }
-        if (strpos(realpath($dir), realpath(__DIR__)) === 0) {
+        $rd = rtrim(str_replace('\\', '/', realpath($dir)), '/') . '/';
+        $rs = rtrim(str_replace('\\', '/', realpath(__DIR__)), '/') . '/';
+        if (strpos($rd, $rs) === 0) {
+            // Katalog wewnątrz strony: bez zabezpieczenia .htaccess nie używamy go wcale.
             $ht = $dir . '/.htaccess';
             if (!is_file($ht)) {
                 @file_put_contents($ht, "Require all denied\n<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n");
+            }
+            if (!is_file($ht)) {
+                continue;
             }
         }
         return $dir;
@@ -108,8 +114,7 @@ function licznik_ip_ok($dir, $ip, $ts)
         return false;
     }
     $l['ip'][$klucz] = $n + 1;
-    licznik_zapisz_json($plik, $l);
-    return true;
+    return licznik_zapisz_json($plik, $l); // gdy nie da się zapisać limitu, nie zliczamy
 }
 
 /* Zlicza jedno wyświetlenie (pod blokadą pliku) i zwraca stan. */
